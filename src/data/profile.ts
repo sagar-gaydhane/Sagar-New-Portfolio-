@@ -1,12 +1,14 @@
 export const profile = {
   name: "Sagar Gaydhane",
   role: "Android Developer",
-  tagline: "Immediate Joiner",
+  tagline: "Automotive IVI @ Quest Global",
   location: "Nagpur, Maharashtra, India",
   phone: "+91 7038012890",
   email: "gaydhanes65@gmail.com",
+  github: "https://github.com/sagar-gaydhane",
+  linkedin: "https://www.linkedin.com/in/sagar-gaydhane",
   summary:
-    "Android Developer with 3+ years of professional experience building production-grade Android and cross-platform mobile applications. Proficient in Kotlin, Java, MVVM + Clean Architecture, Jetpack components, and reactive programming with Coroutines & Flow. Hands-on experience with AI feature integrations, real-time systems (WebSockets, Firebase), payment gateways, and cross-platform development with React Native.",
+    "Over the past 3+ years, I've designed and shipped reliable Android and React Native apps — from AI-powered features and real-time systems to secure payment flows — maintaining consistently high crash-free rates. Today at Quest Global, I bring that same Kotlin, Jetpack, and Clean Architecture discipline to in-vehicle infotainment (IVI) and Vehicle API integrations on Android Automotive.",
 };
 
 export const stats = [
@@ -19,7 +21,19 @@ export const stats = [
 export const skillGroups = [
   {
     title: "Languages",
-    items: ["Kotlin", "Java", "JavaScript (Beginner)", "React (Beginner)"],
+    items: ["Kotlin", "Java"],
+  },
+  {
+    title: "Android Automotive",
+    items: [
+      "Automotive OS",
+      "IVI Applications",
+      "Car APIs",
+      "Vehicle Info",
+      "Vehicle API Integration",
+      "UI Development",
+      "Model–View Integration",
+    ],
   },
   {
     title: "Architecture",
@@ -102,19 +116,29 @@ export const skillGroups = [
 
 export const experience = [
   {
+    role: "Software Engineer – Automotive IVI",
+    company: "Quest Global",
+    period: "08/2026 – Present",
+    location: "",
+    type: "Current role",
+    points: [
+      "Develop in-vehicle infotainment (IVI) features and UI components using Clean Architecture and MVVM principles.",
+      "Integrate application models, business logic, and UI to present vehicle information consistently.",
+      "Use Vehicle APIs to retrieve and display vehicle data with modular, reusable code.",
+      "Built and deployed the Vehicle Info application on a bench setup, using a vehicle simulator to generate simulated data and validate features.",
+    ],
+  },
+  {
     role: "Android Developer",
     company: "Cluematrix Technology Pvt. Ltd.",
     period: "07/2023 – 07/2026",
     location: "Nagpur, Maharashtra, India",
+    type: "Full-time",
     points: [
-      "Shipped 5+ production Android apps end-to-end using Kotlin, MVVM, and Clean Architecture, maintaining 99%+ crash-free sessions across 20K+ monthly active users via Firebase Crashlytics.",
-      "Built AI-powered features — mock interview module and AI Resume Builder — cutting manual resume creation time by 60% and lifting interview completion rates by 25%.",
-      "Implemented real-time chat and notifications using WebSockets, Socket.IO, and Firebase Realtime DB, bringing message delivery latency under 300ms for 500+ concurrent users.",
-      "Integrated a secure payment gateway processing 1,000+ transactions and re-architected the app layer with MVVM + Clean Architecture, Hilt DI, Coroutines, and Flow, cutting new-feature development time by ~20%.",
-      "Fixed memory leaks and ANRs using Android Studio Profiler, reducing crash-related ANR reports by 35% and improving RecyclerView scroll performance by 30%.",
-      "Implemented offline caching with Room DB and integrated Firebase Auth, FCM, and Analytics, increasing 7-day user retention by 15% and cutting cold-start time by 25%.",
-      "Built and published WadhuWar (10K+ downloads) and MT Auto Clicker (10K+ downloads, 4.7★) on Google Play, owning both apps end-to-end from concept to release.",
-      "Collaborated with designers, product managers, and backend engineers across 25+ Agile sprints, delivering 40+ features on schedule.",
+      "Shipped multiple production Android apps end-to-end using Kotlin, MVVM, and Clean Architecture, maintaining high crash-free sessions across a large active user base (Firebase Crashlytics).",
+      "Built AI-powered features, including a mock interview module and AI Resume Builder, cutting manual resume creation time and lifting interview completion rates.",
+      "Implemented real-time chat and notifications with WebSockets, Socket.IO, and Firebase Realtime DB, achieving low-latency message delivery for concurrent users.",
+      "Integrated a secure payment gateway for in-app transactions; re-architected the app layer with MVVM + Clean Architecture, Hilt, Coroutines, and Flow, reducing new-feature development time.",
     ],
   },
 ];

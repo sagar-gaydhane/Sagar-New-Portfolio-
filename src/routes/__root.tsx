@@ -7,10 +7,9 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "@/components/site";
 import { CursorEffect } from "@/components/CursorEffect";
 
@@ -40,9 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -107,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
 
@@ -139,8 +135,8 @@ function RootComponent() {
       <CursorEffect />
       <div className="relative flex min-h-screen flex-col selection:bg-primary/30">
         {/* Premium Modern Background */}
-        <div className="fixed inset-0 z-[-1] overflow-hidden bg-background">
-          <div className="absolute inset-0 grid-lines opacity-30 mask-image:linear-gradient(to_bottom,white,transparent)"></div>
+        <div className="fixed inset-0 z-[-1] overflow-hidden bg-background print:hidden">
+          <div className="absolute inset-0 grid-lines opacity-30 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] max-w-[1000px] h-[500px] bg-primary/15 blur-[120px] rounded-full pointer-events-none"></div>
           <div className="absolute bottom-0 right-0 w-[60vw] max-w-[600px] h-[400px] bg-accent/10 blur-[100px] rounded-full pointer-events-none"></div>
         </div>

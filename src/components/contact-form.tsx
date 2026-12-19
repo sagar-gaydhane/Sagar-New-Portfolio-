@@ -45,7 +45,7 @@ export function ContactForm() {
   const fields = [
     { key: "name" as const, label: "Name", placeholder: "Your name", type: "text" },
     { key: "email" as const, label: "Email", placeholder: "you@company.com", type: "email" },
-    { key: "subject" as const, label: "Subject", placeholder: "Android role at …", type: "text" },
+    { key: "subject" as const, label: "Subject", placeholder: "Android / Automotive IVI chat…", type: "text" },
   ];
 
   return (
@@ -90,7 +90,7 @@ export function ContactForm() {
             rows={6}
             value={values.message}
             onChange={update("message")}
-            placeholder="Tell me about the role, team and stack…"
+            placeholder="Tell me about your project, team, or what you'd like to discuss…"
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : undefined}
             className={fieldClass}

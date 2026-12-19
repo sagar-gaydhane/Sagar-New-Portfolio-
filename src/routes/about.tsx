@@ -9,13 +9,13 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Background, technical skill breakdown, education and languages of Sagar Gaydhane, Android Developer based in Nagpur, India.",
+          "Background, technical skill breakdown (Android, Kotlin, Automotive IVI), education and languages of Sagar Gaydhane at Quest Global.",
       },
       { property: "og:title", content: "About Sagar Gaydhane — Android Developer" },
       {
         property: "og:description",
         content:
-          "Kotlin, MVVM, Jetpack, Firebase, AI integrations — a full breakdown of my Android skill set and education.",
+          "Kotlin, Android Automotive (IVI), MVVM, Jetpack, Firebase, AI integrations — a full breakdown of my skill set and education.",
       },
     ],
   }),

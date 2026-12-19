@@ -1,29 +1,39 @@
-# Welcome to your Lovable project
+# Sagar Gaydhane — Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Personal portfolio website built with **React 19**, **TanStack Start**, **TanStack Router**, **Tailwind CSS v4**, and **Vite 8**, configured for deployment on **Vercel** via Nitro.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Modern dark responsive layout across **Home**, **About**, **Services**, **Projects** (with case-study pages & filtering), **Experience**, and **Contact**.
+- **Dynamic ATS Resume Generator (`/resume`)** with live editing, section toggles, **one-click vector PDF export** (`jsPDF`), **editable Word (`.doc`) export**, and print-ready A4 styling.
+- **Contact Form** backed by a TanStack Start server function calling **Resend** directly.
+- Security response headers configured in `src/server.ts`.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Local Development
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
+npm install
 npm run dev
 ```
 
-## Built with
+The dev server starts at `http://localhost:8080`.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Scripts
+
+- `npm run dev` — start Vite dev server
+- `npm run build` — build production output for Vercel (`.vercel/output`)
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint across `src/`
+- `npm run format` — format files with Prettier
+
+## Environment Variables (Vercel)
+
+To enable contact form email delivery, configure:
+
+- `RESEND_API_KEY` *(required)* — your [Resend](https://resend.com) API key
+- `CONTACT_FROM_EMAIL` *(optional)* — verified sender address (defaults to `Portfolio Contact <onboarding@resend.dev>`)
+- `CONTACT_TO_EMAIL` *(optional)* — recipient address (defaults to `gaydhanes65@gmail.com`)
+
+## Deployment (Vercel)
+
+Push to your connected GitHub repository and deploy on Vercel, or run `npm run build` to generate `.vercel/output`.

@@ -30,13 +30,18 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-export const sendContactMessage = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => contactSchema.parse(data))
-  .handler(async ({ data }) => {
-    const lovableApiKey = process.env["LOVABLE_API_KEY"];
-    const resendApiKey = process.env["RESEND_API_KEY"];
+const stripNewlines = (value: string) => value.replace(/[\r\n]+/g, " ").trim();
 
-    if (!lovableApiKey || !resendApiKey) {
+export const sendContactMessage = createServerFn({ method: "POST" })
+  .validator((data: unknown) => contactSchema.parse(data))
+  .handler(async ({ data }) => {
+    const resendApiKey = process.env["RESEND_API_KEY"];
+    const fromEmail =
+      process.env["CONTACT_FROM_EMAIL"] ??
+      "Portfolio Contact <onboarding@resend.dev>";
+    const toEmail = process.env["CONTACT_TO_EMAIL"] ?? "gaydhanes65@gmail.com";
+
+    if (!resendApiKey) {
       throw new Error(
         "Email delivery isn't configured yet. Please email gaydhanes65@gmail.com directly.",
       );
@@ -51,18 +56,17 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       <p>${escapeHtml(data.message).replace(/\n/g, "<br />")}</p>
     `;
 
-    const response = await fetch("https://connector-gateway.lovable.dev/resend/emails", {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${lovableApiKey}`,
-        "X-Connection-Api-Key": resendApiKey,
+        Authorization: `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: "Portfolio Contact <onboarding@resend.dev>",
-        to: ["gaydhanes65@gmail.com"],
+        from: fromEmail,
+        to: [toEmail],
         reply_to: data.email,
-        subject: `Portfolio: ${data.subject}`,
+        subject: `Portfolio: ${stripNewlines(data.subject)}`,
         html,
       }),
     });
